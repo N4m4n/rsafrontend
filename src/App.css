@@ -12,6 +12,26 @@ body {
   align-items: center;
 }
 
+.credit {
+  position: absolute;
+  bottom: 20px;
+  font-size: 12px;
+  opacity: 0.6;
+  letter-spacing: 0.5px;
+}
+
+.credit a {
+  color: #a5b4fc;
+  text-decoration: none;
+  margin: 0 4px;
+  transition: all 0.2s ease;
+}
+
+.credit a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
 .card {
   background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(20px);

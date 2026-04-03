@@ -82,6 +82,24 @@ function App() {
           </div>
         )}
       </div>
+      <div className="credit">
+        Built by{" "}
+        <a
+          href="https://github.com/N4m4n"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Naman
+        </a>
+        {" • "}
+        <a
+          href="https://github.com/N4m4n/rsafrontend"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Repo
+        </a>
+      </div>
     </div>
   );
 }
