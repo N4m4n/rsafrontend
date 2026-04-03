@@ -7,13 +7,34 @@ function App() {
   const [key, setKey] = useState("");
   const [n, setN] = useState("");
   const [result, setResult] = useState("");
+  function modPow(base, exponent, modulus) {
+    if (modulus === 1n) return 0n;
 
-  const handleSubmit = async () => {
+    let result = 1n;
+    base = base % modulus;
+
+    while (exponent > 0n) {
+      if (exponent % 2n === 1n) {
+        result = (result * base) % modulus;
+      }
+      exponent = exponent / 2n;
+      base = (base * base) % modulus;
+    }
+
+    return result;
+  }
+
+  const handleSubmit = () => {
     try {
-      const output = await callRSA(value, key, n);
-      setResult(output);
+      const valueBig = BigInt(value);
+      const keyBig = BigInt(key);
+      const nBig = BigInt(n);
+
+      const output = modPow(valueBig, keyBig, nBig);
+
+      setResult(output.toString());
     } catch (err) {
-      setResult("Error: " + err.message);
+      setResult("Invalid input");
     }
   };
 
@@ -22,32 +43,42 @@ function App() {
       <div className="card">
         <h1>🔐 RSA Tool</h1>
 
-        <input
-          type="number"
-          placeholder="Value (message/cipher)"
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-        />
+        <div className="input-group">
+          <label>Value (message / cipher)</label>
+          <input
+            type="text"
+            placeholder="Enter value"
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+          />
+        </div>
 
-        <input
-          type="number"
-          placeholder="Key (e or d)"
-          value={key}
-          onChange={(e) => setKey(e.target.value)}
-        />
+        <div className="input-group">
+          <label>Key (e or d)</label>
+          <input
+            type="text"
+            placeholder="Enter key"
+            value={key}
+            onChange={(e) => setKey(e.target.value)}
+          />
+        </div>
 
-        <input
-          type="number"
-          placeholder="Modulus (n)"
-          value={n}
-          onChange={(e) => setN(e.target.value)}
-        />
+        <div className="input-group">
+          <label>Modulus (n)</label>
+          <input
+            type="text"
+            placeholder="Enter modulus"
+            value={n}
+            onChange={(e) => setN(e.target.value)}
+          />
+        </div>
 
         <button onClick={handleSubmit}>Compute</button>
 
         {result && (
           <div className="result">
-            <strong>Result:</strong> {result}
+            <strong>Result</strong>
+            {result}
           </div>
         )}
       </div>
